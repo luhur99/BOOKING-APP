@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Romadhona Guest House</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #C76B4C;
+      --secondary: #4A6B5F;
+      --accent: #D4AF37;
+      --bg: #F9F5F0;
+      --text: #2D2B26;
+      --success: #4CAF50;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      background-color: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      padding: 15px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      color: var(--primary);
+    }
+
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+      background-size: cover;
+      background-position: center;
+      height: 60vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      margin-bottom: 40px;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      padding: 12px 30px;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #a9553a;
+    }
+
+    /* Availability Form */
+    .availability-form {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      max-width: 600px;
+      margin: -40px auto 40px;
+      position: relative;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Rooms */
+    .rooms {
+      margin: 50px 0;
+    }
+
+    .room-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .room-img {
+      height: 200px;
+      background-color: #e0d9d0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--secondary);
+      font-weight: bold;
+    }
+
+    .room-content {
+      padding: 20px;
+    }
+
+    .room-price {
+      font-size: 1.3rem;
+      color: var(--primary);
+      margin: 10px 0;
+    }
+
+    /* Confirmation */
+    .confirmation {
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    .confirmation-icon {
+      font-size: 4rem;
+      color: var(--success);
+      margin-bottom: 20px;
+    }
+
+    .booking-id {
+      background: #e8f5e9;
+      padding: 8px 16px;
+      border-radius: 6px;
+      display: inline-block;
+      margin: 15px 0;
+      font-weight: 600;
+    }
+
+    /* Admin Link (Hidden in Prod) */
+    .admin-link {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.9rem;
+    }
+
+    .admin-link a {
+      color: var(--secondary);
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--text);
+      color: white;
+      padding: 30px 0;
+      margin-top: 60px;
+    }
+
+    footer .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.2rem; }
+      .availability-form { margin: -30px 15px 30px; }
+      .room-card { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen: Home -->
+  <div id="screen-home">
+    <header>
+      <div class="container header-content">
+        <div class="logo">Romadhona Guest House</div>
+      </div>
+    </header>
+
+    <div class="hero">
+      <h1>Welcome to Romadhona</h1>
+      <p>Peaceful stay in the heart of Yogyakarta</p>
+      <button class="btn" onclick="showScreen('check-availability')">🔍 CHECK AVAILABILITY</button>
+    </div>
+
+    <div class="container">
+      <div class="availability-form">
+        <h2 style="text-align:center; margin-bottom:20px;">Check Your Stay</h2>
+        <div class="form-group">
+          <label>Check-in Date</label>
+          <input type="date" id="checkin" min="2026-01-05">
+        </div>
+        <div class="form-group">
+          <label>Check-out Date</label>
+          <input type="date" id="checkout" min="2026-01-06">
+        </div>
+        <div class="form-group">
+          <label>Guests</label>
+          <select id="guests">
+            <option>1 Adult</option>
+            <option selected>2 Adults</option>
+            <option>2 Adults + 1 Child</option>
+            <option>Family (4 people)</option>
+          </select>
+        </div>
+        <button class="btn" onclick="checkAvailability()">SHOW AVAILABLE ROOMS</button>
+      </div>
+
+      <div class="rooms" id="available-rooms" style="display:none;">
+        <h2>Available Rooms</h2>
+        <!-- Rooms will be inserted here by JS -->
+      </div>
+
+      <div class="admin-link">
+        <a href="#" onclick="showScreen('admin-login'); return false;">Admin Login</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen: Booking Form -->
+  <div id="screen-booking" style="display:none;">
+    <header>
+      <div class="container header-content">
+        <button onclick="showScreen('home')" style="background:none; border:none; font-size:1.2rem;">←</button>
+        <h2>Confirm Your Booking</h2>
+      </div>
+    </header>
+    <div class="container" style="padding:40px 20px;">
+      <div class="booking-summary" id="booking-summary" style="background:#f0ebe5; padding:15px; border-radius:10px; margin-bottom:25px;"></div>
+      
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="guest-name" placeholder="e.g. Budi Santoso">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="guest-email" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label>Phone (WhatsApp)</label>
+        <input type="tel" id="guest-phone" placeholder="+62 812...">
+      </div>
+      <div class="form-group">
+        <label>Special Requests</label>
+        <textarea id="guest-request" rows="3" placeholder="Early check-in? Airport pickup?"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Payment Method</label><br>
+        <label><input type="radio" name="payment" value="bank" checked> Bank Transfer (BCA/BNI)</label><br>
+        <label><input type="radio" name="payment" value="online"> Pay Online (GoPay / DANA)</label>
+      </div>
+
+      <button class="btn" onclick="submitBooking()">CONFIRM BOOKING</button>
+    </div>
+  </div>
+
+  <!-- Screen: Confirmation -->
+  <div id="screen-confirmation" style="display:none;">
+    <div class="confirmation">
+      <div class="confirmation-icon">✅</div>
+      <h2>Booking Confirmed!</h2>
+      <p>Thank you, <span id="conf-name">Guest</span>!</p>
+      <div class="booking-id">Booking ID: <span id="conf-id">#RH260103</span></div>
+      <p>Your stay: <span id="conf-dates">15–18 Jan 2026</span></p>
+      <p>Total: <span id="conf-total">Rp 1,500,000</span></p>
+      <p>A confirmation has been sent to your email and WhatsApp.</p>
+      <button class="btn" onclick="showScreen('home')" style="margin-top:20px;">BACK TO HOME</button>
+    </div>
+  </div>
+
+  <!-- Screen: Admin Login -->
+  <div id="screen-admin-login" style="display:none; padding:60px 20px;">
+    <div class="container" style="max-width:400px;">
+      <h2 style="text-align:center; margin-bottom:30px;">Admin Login</h2>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="admin-email" placeholder="admin@romadhona.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="admin-password" placeholder="••••••••">
+      </div>
+      <button class="btn" onclick="loginAdmin()">LOGIN</button>
+      <div style="text-align:center; margin-top:20px;">
+        <a href="#" onclick="showScreen('home'); return false;">← Back to Guest Site</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>📍 Jl. Damai No. 10, Yogyakarta, Indonesia</p>
+      <p>📞 +62 812-XXXX-XXXX | ✉️ hello@romadhona.com</p>
+      <p style="margin-top:15px;">© 2026 Romadhona Guest House</p>
+    </div>
+  </footer>
+
+  <script>
+    // Set default dates (tomorrow and day after)
+    const today = new Date("2026-01-04");
+    const tomorrow = new Date(today);
+    tomorrow.setDate(today.getDate() + 1);
+    const dayAfter = new Date(today);
+    dayAfter.setDate(today.getDate() + 3);
+
+    document.getElementById('checkin').valueAsDate = tomorrow;
+    document.getElementById('checkout').valueAsDate = dayAfter;
+
+    // Sample room data
+    const rooms = [
+      { id: 'standard', name: 'Standard Room', price: 350000, desc: '1 double bed • AC • Free Wi-Fi' },
+      { id: 'deluxe', name: 'Deluxe Room', price: 500000, desc: 'King bed • Balcony • Breakfast included' },
+      { id: 'family', name: 'Family Suite', price: 750000, desc: '2 rooms • 4 guests max • Kitchenette' }
+    ];
+
+    let selectedRoom = null;
+    let checkInDate = '';
+    let checkOutDate = '';
+
+    function showScreen(screenId) {
+      document.querySelectorAll('[id^="screen-"]').forEach(el => el.style.display = 'none');
+      document.getElementById('screen-' + screenId).style.display = 'block';
+      window.scrollTo(0, 0);
+    }
+
+    function checkAvailability() {
+      const checkin = document.getElementById('checkin').value;
+      const checkout = document.getElementById('checkout').value;
+      
+      if (!checkin || !checkout) {
+        alert("Please select both check-in and check-out dates.");
+        return;
+      }
+      
+      if (new Date(checkout) <= new Date(checkin)) {
+        alert("Check-out must be after check-in.");
+        return;
+      }
+
+      checkInDate = checkin;
+      checkOutDate = checkout;
+
+      const diffTime = Math.abs(new Date(checkout) - new Date(checkin));
+      const nights = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+      const roomList = document.getElementById('available-rooms');
+      roomList.innerHTML = '<h2>Available Rooms</h2>';
+      
+      rooms.forEach(room => {
+        const total = room.price * nights;
+        const formatter = new Intl.NumberFormat('id-ID', {
+          style: 'currency',
+          currency: 'IDR',
+          minimumFractionDigits: 0
+        });
+
+        roomList.innerHTML += `
+          <div class="room-card">
+            <div class="room-img">🖼️ ${room.name}</div>
+            <div class="room-content">
+              <h3>${room.name}</h3>
+              <p>${room.desc}</p>
+              <div class="room-price">${formatter.format(room.price)}/night</div>
+              <p><strong>Total: ${formatter.format(total)} for ${nights} nights</strong></p>
+              <button class="btn" onclick="selectRoom('${room.id}', ${total}, ${nights})">BOOK NOW</button>
+            </div>
+          </div>
+        `;
+      });
+      roomList.style.display = 'block';
+    }
+
+    function selectRoom(roomId, total, nights) {
+      selectedRoom = rooms.find(r => r.id === roomId);
+      const summary = document.getElementById('booking-summary');
+      const formatter = new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        minimumFractionDigits: 0
+      });
+      
+      // Format dates as "15–18 Jan 2026"
+      const startDate = new Date(checkInDate);
+      const endDate = new Date(checkOutDate);
+      const options = { day: 'numeric', month: 'short' };
+      const startStr = startDate.toLocaleDateString('en-GB', options);
+      const endStr = endDate.toLocaleDateString('en-GB', options);
+      const dateRange = `${startStr} – ${endStr} 2026`;
+
+      summary.innerHTML = `
+        ${selectedRoom.name} • ${dateRange} • ${formatter.format(total)}
+      `;
+      showScreen('booking');
+    }
+
+    function submitBooking() {
+      const name = document.getElementById('guest-name').value;
+      if (!name) {
+        alert("Please enter your name.");
+        return;
+      }
+
+      // In a real app: send to server
+      document.getElementById('conf-name').textContent = name;
+      document.getElementById('conf-dates').textContent = 
+        new Date(checkInDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + 
+        ' – ' + 
+        new Date(checkOutDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + 
+        ' 2026';
+      
+      const diffTime = Math.abs(new Date(checkOutDate) - new Date(checkInDate));
+      const nights = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      const total = selectedRoom.price * nights;
+      const formatter = new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        minimumFractionDigits: 0
+      });
+      document.getElementById('conf-total').textContent = formatter.format(total);
+
+      // Generate mock booking ID
+      const bookingId = 'RH' + Math.random().toString(36).substr(2, 6).toUpperCase();
+      document.getElementById('conf-id').textContent = '#' + bookingId;
+
+      showScreen('confirmation');
+    }
+
+    function loginAdmin() {
+      const email = document.getElementById('admin-email').value;
+      const password = document.getElementById('admin-password').value;
+      if (email === 'admin@romadhona.com' && password === 'romadhona123') {
+        alert('Login successful! (In real app, this would open the dashboard)');
+        // In real app: redirect to /admin
+        showScreen('home');
+      } else {
+        alert('Invalid credentials. (Demo: try admin@romadhona.com / romadhona123)');
+      }
+    }
+  </script>
+</body>
+</html>

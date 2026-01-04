@@ -1,0 +1,1 @@
+// bookingModel DB queries (placeholder)

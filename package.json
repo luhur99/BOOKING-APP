@@ -1,0 +1,7 @@
+{
+  "name": "booking-app-backend",
+  "version": "1.0.0",
+  "main": "backend/server.js",
+  "license": "MIT",
+  "dependencies": {}
+}
